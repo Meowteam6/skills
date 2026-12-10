@@ -12,5 +12,6 @@
 | Kit | What you get |
 | --- | --- |
 | [trusted-agent-code](kits/trusted-agent-code/) | Make your codebase block bad agent code and make agents prove their changes, so you review proof instead of diffs. |
+| [forward-deployed-agent](kits/forward-deployed-agent/) | Set up a forward deployed agent in phases: map the process in one SKILL.md, make repeatable steps tested tools, then add an Agent SDK and durable workflows (Temporal) when you need them. |
 
 Follow [@MeowTeam6_ on X](https://x.com/MeowTeam6_) for a new kit.
