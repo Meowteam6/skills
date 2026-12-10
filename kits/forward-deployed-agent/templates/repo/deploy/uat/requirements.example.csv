@@ -1,0 +1,4 @@
+id,requirement,given,when,then,check,params,envs,signed_off_by
+R1,Admin can sign in with SSO,tenant exists,admin signs in through the IdP,they land on the dashboard as admin,sso_ok,{},local|staging|canary|prod,human:lee@acme
+R2,Nightly sync is complete,source synced in last 24h,we compare row counts,destination is within 1% of source,row_count_within,"{""tolerance"": 0.01}",local|staging|canary|prod,human:lee@acme
+R3,Tenant is active,tenant created,we read tenant status,status is active,tenant_active,{},local|staging,human:lee@acme

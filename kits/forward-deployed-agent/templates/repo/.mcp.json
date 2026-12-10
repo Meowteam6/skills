@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "deploy-tools": {
+      "command": "python",
+      "args": ["-m", "deploy.mcp.server"],
+      "env": { "DEPLOY_ENV": "local" }
+    }
+  }
+}

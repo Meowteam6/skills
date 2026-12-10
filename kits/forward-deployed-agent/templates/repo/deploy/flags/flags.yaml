@@ -1,0 +1,6 @@
+# customer -> flag -> first environment where it turns on (applied by the promote Update)
+acme:
+  tenant_acme_enabled: staging   # release toggle
+  acme_sync: staging             # release toggle
+  acme_traffic_on: local         # ops toggle (kill switch): set false to stop traffic instantly
+  acme_live: prod                # release toggle for real users

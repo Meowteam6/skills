@@ -1,0 +1,28 @@
+# Filled by CS with the customer (from the intake Google Sheet). References only; no secrets, no PHI.
+customer: acme
+region: us
+sso:
+  type: saml
+  idp_metadata_url: https://idp.acme.example/metadata
+  admin_user_ref: vault://customers/acme/sso-admin
+data_sources:
+  - kind: snowflake
+    credentials_ref: vault://customers/acme/snowflake
+uat:
+  requirements_sheet: https://docs.google.com/spreadsheets/d/EXAMPLE
+flags:
+  tenant_acme_enabled: staging
+  acme_sync: staging
+  acme_live: prod
+contacts: { cs: "human:dana", customer: "human:lee@acme", eng: "human:sam" }
+compliance:
+  contains_phi: true
+  approved_vendors:
+    - { name: model-api, agreement: BAA, retention: zero }
+    - { name: temporal-cloud, agreement: BAA }
+steps:
+  create_tenant:  { depends_on: [], kind: agent }
+  sso_admin_user: { depends_on: [create_tenant], kind: human, owner: customer }
+  configure_sso:  { depends_on: [sso_admin_user], kind: agent }
+  connect_data:   { depends_on: [create_tenant], kind: agent }
+  uat_local:      { depends_on: [configure_sso, connect_data], kind: agent }
